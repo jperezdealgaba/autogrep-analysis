@@ -1,0 +1,27 @@
+From 9781bdbc95fcb87f182b166630a4b10373ad07ae Mon Sep 17 00:00:00 2001
+From: Sergey Odinokov <odinserj@gmail.com>
+Date: Wed, 27 Oct 2021 18:06:28 +0300
+Subject: [PATCH] Fix "Dashboard accessible from outside by default" regression
+
+Relates to #1958
+---
+ src/Hangfire.Core/DashboardOptions.cs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/Hangfire.Core/DashboardOptions.cs b/src/Hangfire.Core/DashboardOptions.cs
+index dd99dc39..486746c9 100644
+--- a/src/Hangfire.Core/DashboardOptions.cs
++++ b/src/Hangfire.Core/DashboardOptions.cs
+@@ -32,8 +32,8 @@ namespace Hangfire
+         {
+             AppPath = "/";
+             PrefixPath = string.Empty;
++            _asyncAuthorization = new IDashboardAsyncAuthorizationFilter[0];
+             Authorization = DefaultAuthorization;
+-            AsyncAuthorization = new IDashboardAsyncAuthorizationFilter[0];
+             IsReadOnlyFunc = _ => false;
+             StatsPollingInterval = 2000;
+             DisplayStorageConnectionString = true;
+-- 
+2.34.1
+

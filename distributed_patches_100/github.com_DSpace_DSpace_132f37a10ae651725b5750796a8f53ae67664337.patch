@@ -1,0 +1,579 @@
+From 132f37a10ae651725b5750796a8f53ae67664337 Mon Sep 17 00:00:00 2001
+From: Tim Donohue <tdonohue@duraspace.org>
+Date: Fri, 18 Mar 2016 15:32:20 -0500
+Subject: [PATCH] [maven-release-plugin] prepare release dspace-5.5
+
+---
+ dspace-api/pom.xml                   |  2 +-
+ dspace-jspui/pom.xml                 |  2 +-
+ dspace-lni/dspace-lni-client/pom.xml |  2 +-
+ dspace-lni/pom.xml                   |  2 +-
+ dspace-oai/pom.xml                   |  2 +-
+ dspace-rdf/pom.xml                   |  2 +-
+ dspace-rest/pom.xml                  |  4 +--
+ dspace-services/pom.xml              |  2 +-
+ dspace-solr/pom.xml                  |  2 +-
+ dspace-sword/pom.xml                 |  2 +-
+ dspace-swordv2/pom.xml               |  2 +-
+ dspace-xmlui-mirage2/pom.xml         |  2 +-
+ dspace-xmlui/pom.xml                 |  2 +-
+ dspace/modules/additions/pom.xml     |  2 +-
+ dspace/modules/jspui/pom.xml         |  2 +-
+ dspace/modules/lni/pom.xml           |  2 +-
+ dspace/modules/oai/pom.xml           |  2 +-
+ dspace/modules/pom.xml               |  2 +-
+ dspace/modules/rdf/pom.xml           |  2 +-
+ dspace/modules/rest/pom.xml          |  2 +-
+ dspace/modules/solr/pom.xml          |  4 +--
+ dspace/modules/sword/pom.xml         |  2 +-
+ dspace/modules/swordv2/pom.xml       |  2 +-
+ dspace/modules/xmlui-mirage2/pom.xml |  2 +-
+ dspace/modules/xmlui/pom.xml         |  4 +--
+ dspace/pom.xml                       |  2 +-
+ pom.xml                              | 46 ++++++++++++++--------------
+ 27 files changed, 52 insertions(+), 52 deletions(-)
+
+diff --git a/dspace-api/pom.xml b/dspace-api/pom.xml
+index 228ac74db1..5a5640960b 100644
+--- a/dspace-api/pom.xml
++++ b/dspace-api/pom.xml
+@@ -12,7 +12,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>dspace-parent</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace-jspui/pom.xml b/dspace-jspui/pom.xml
+index 24b1ab109e..edf396516a 100644
+--- a/dspace-jspui/pom.xml
++++ b/dspace-jspui/pom.xml
+@@ -13,7 +13,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>dspace-parent</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>..</relativePath>
+    </parent>
+ 
+diff --git a/dspace-lni/dspace-lni-client/pom.xml b/dspace-lni/dspace-lni-client/pom.xml
+index ac2c2b36db..7139da8bea 100644
+--- a/dspace-lni/dspace-lni-client/pom.xml
++++ b/dspace-lni/dspace-lni-client/pom.xml
+@@ -11,7 +11,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>dspace-parent</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>../..</relativePath>
+    </parent>
+    
+diff --git a/dspace-lni/pom.xml b/dspace-lni/pom.xml
+index 29aaddda40..bb495c5420 100644
+--- a/dspace-lni/pom.xml
++++ b/dspace-lni/pom.xml
+@@ -11,7 +11,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>dspace-parent</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>..</relativePath>
+    </parent>
+ 
+diff --git a/dspace-oai/pom.xml b/dspace-oai/pom.xml
+index b210e0c1da..6f61c2381b 100644
+--- a/dspace-oai/pom.xml
++++ b/dspace-oai/pom.xml
+@@ -8,7 +8,7 @@
+     <parent>
+         <artifactId>dspace-parent</artifactId>
+         <groupId>org.dspace</groupId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace-rdf/pom.xml b/dspace-rdf/pom.xml
+index f059d9dd84..89c4bc30bc 100644
+--- a/dspace-rdf/pom.xml
++++ b/dspace-rdf/pom.xml
+@@ -9,7 +9,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>dspace-parent</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace-rest/pom.xml b/dspace-rest/pom.xml
+index b58f699357..847264482c 100644
+--- a/dspace-rest/pom.xml
++++ b/dspace-rest/pom.xml
+@@ -3,7 +3,7 @@
+     <groupId>org.dspace</groupId>
+     <artifactId>dspace-rest</artifactId>
+     <packaging>war</packaging>
+-    <version>5.5-SNAPSHOT</version>
++    <version>5.5</version>
+     <name>DSpace REST :: API and Implementation</name>
+     <description>DSpace RESTful Web Services API</description>
+     <url>http://demo.dspace.org</url>
+@@ -11,7 +11,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>dspace-parent</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace-services/pom.xml b/dspace-services/pom.xml
+index 6026b949cf..44741a10db 100644
+--- a/dspace-services/pom.xml
++++ b/dspace-services/pom.xml
+@@ -9,7 +9,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>dspace-parent</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+     </parent>
+ 
+     <properties>
+diff --git a/dspace-solr/pom.xml b/dspace-solr/pom.xml
+index 867e9c2ebf..455b789ef8 100644
+--- a/dspace-solr/pom.xml
++++ b/dspace-solr/pom.xml
+@@ -20,7 +20,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>dspace-parent</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace-sword/pom.xml b/dspace-sword/pom.xml
+index 5acb1daf21..d2c2c5dbb9 100644
+--- a/dspace-sword/pom.xml
++++ b/dspace-sword/pom.xml
+@@ -15,7 +15,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>dspace-parent</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>..</relativePath>
+    </parent>
+ 
+diff --git a/dspace-swordv2/pom.xml b/dspace-swordv2/pom.xml
+index 522165e712..2248ffddcd 100644
+--- a/dspace-swordv2/pom.xml
++++ b/dspace-swordv2/pom.xml
+@@ -13,7 +13,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>dspace-parent</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace-xmlui-mirage2/pom.xml b/dspace-xmlui-mirage2/pom.xml
+index fe415a0e07..c8a6d4caa5 100644
+--- a/dspace-xmlui-mirage2/pom.xml
++++ b/dspace-xmlui-mirage2/pom.xml
+@@ -11,7 +11,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>dspace-parent</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace-xmlui/pom.xml b/dspace-xmlui/pom.xml
+index 3016ecf356..619a581b0c 100644
+--- a/dspace-xmlui/pom.xml
++++ b/dspace-xmlui/pom.xml
+@@ -11,7 +11,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>dspace-parent</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>..</relativePath>
+    </parent>
+ 
+diff --git a/dspace/modules/additions/pom.xml b/dspace/modules/additions/pom.xml
+index 5d67f77a1a..d0fac25f3f 100644
+--- a/dspace/modules/additions/pom.xml
++++ b/dspace/modules/additions/pom.xml
+@@ -17,7 +17,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>modules</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>..</relativePath>
+    </parent>
+ 
+diff --git a/dspace/modules/jspui/pom.xml b/dspace/modules/jspui/pom.xml
+index c0bd6fe656..17ff39e341 100644
+--- a/dspace/modules/jspui/pom.xml
++++ b/dspace/modules/jspui/pom.xml
+@@ -12,7 +12,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>modules</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace/modules/lni/pom.xml b/dspace/modules/lni/pom.xml
+index d5272aee3c..ed840f2832 100644
+--- a/dspace/modules/lni/pom.xml
++++ b/dspace/modules/lni/pom.xml
+@@ -13,7 +13,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>modules</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>..</relativePath>
+    </parent>
+ 
+diff --git a/dspace/modules/oai/pom.xml b/dspace/modules/oai/pom.xml
+index 996294e370..3054773cf4 100644
+--- a/dspace/modules/oai/pom.xml
++++ b/dspace/modules/oai/pom.xml
+@@ -12,7 +12,7 @@
+     <parent>
+         <artifactId>modules</artifactId>
+         <groupId>org.dspace</groupId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace/modules/pom.xml b/dspace/modules/pom.xml
+index afda21a895..7fc079a39a 100644
+--- a/dspace/modules/pom.xml
++++ b/dspace/modules/pom.xml
+@@ -9,7 +9,7 @@
+ 	<parent>
+ 		<groupId>org.dspace</groupId>
+ 		<artifactId>dspace-parent</artifactId>
+-		<version>5.5-SNAPSHOT</version>
++		<version>5.5</version>
+ 		<relativePath>../../pom.xml</relativePath>
+ 	</parent>
+ 
+diff --git a/dspace/modules/rdf/pom.xml b/dspace/modules/rdf/pom.xml
+index 33c44d19b4..9f98fb5c7e 100644
+--- a/dspace/modules/rdf/pom.xml
++++ b/dspace/modules/rdf/pom.xml
+@@ -11,7 +11,7 @@
+     <parent>
+         <artifactId>modules</artifactId>
+         <groupId>org.dspace</groupId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace/modules/rest/pom.xml b/dspace/modules/rest/pom.xml
+index 438a491cbf..2ece9f4bfc 100644
+--- a/dspace/modules/rest/pom.xml
++++ b/dspace/modules/rest/pom.xml
+@@ -12,7 +12,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>modules</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace/modules/solr/pom.xml b/dspace/modules/solr/pom.xml
+index 71cd811443..b3a9515bef 100644
+--- a/dspace/modules/solr/pom.xml
++++ b/dspace/modules/solr/pom.xml
+@@ -2,7 +2,7 @@
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.dspace.modules</groupId>
+    <artifactId>solr</artifactId>
+-   <version>5.5-SNAPSHOT</version>
++   <version>5.5</version>
+    <packaging>war</packaging>
+    <name>DSpace SOLR :: Local Customizations</name>
+    <description>
+@@ -13,7 +13,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>modules</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>..</relativePath>
+    </parent>
+ 
+diff --git a/dspace/modules/sword/pom.xml b/dspace/modules/sword/pom.xml
+index a1d47f1f8a..e7b172409a 100644
+--- a/dspace/modules/sword/pom.xml
++++ b/dspace/modules/sword/pom.xml
+@@ -16,7 +16,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>modules</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>..</relativePath>
+    </parent>
+ 
+diff --git a/dspace/modules/swordv2/pom.xml b/dspace/modules/swordv2/pom.xml
+index 2eede07f93..bd3621af9b 100644
+--- a/dspace/modules/swordv2/pom.xml
++++ b/dspace/modules/swordv2/pom.xml
+@@ -16,7 +16,7 @@
+    <parent>
+       <groupId>org.dspace</groupId>
+       <artifactId>modules</artifactId>
+-      <version>5.5-SNAPSHOT</version>
++      <version>5.5</version>
+       <relativePath>..</relativePath>
+    </parent>
+ 
+diff --git a/dspace/modules/xmlui-mirage2/pom.xml b/dspace/modules/xmlui-mirage2/pom.xml
+index 8b9a51b104..315affdddd 100644
+--- a/dspace/modules/xmlui-mirage2/pom.xml
++++ b/dspace/modules/xmlui-mirage2/pom.xml
+@@ -12,7 +12,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>modules</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/dspace/modules/xmlui/pom.xml b/dspace/modules/xmlui/pom.xml
+index f1d4e9dd25..9946573746 100644
+--- a/dspace/modules/xmlui/pom.xml
++++ b/dspace/modules/xmlui/pom.xml
+@@ -12,7 +12,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>modules</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+@@ -179,7 +179,7 @@
+                 <dependency>
+                     <groupId>org.dspace.modules</groupId>
+                     <artifactId>xmlui-mirage2</artifactId>
+-                    <version>5.5-SNAPSHOT</version>
++                    <version>5.5</version>
+                     <type>war</type>
+                 </dependency>
+             </dependencies>
+diff --git a/dspace/pom.xml b/dspace/pom.xml
+index a282d5b90f..cc6832d787 100644
+--- a/dspace/pom.xml
++++ b/dspace/pom.xml
+@@ -15,7 +15,7 @@
+     <parent>
+         <groupId>org.dspace</groupId>
+         <artifactId>dspace-parent</artifactId>
+-        <version>5.5-SNAPSHOT</version>
++        <version>5.5</version>
+         <relativePath>..</relativePath>
+     </parent>
+ 
+diff --git a/pom.xml b/pom.xml
+index b2c2f9a658..6d24c49fed 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -4,7 +4,7 @@
+    <groupId>org.dspace</groupId>
+    <artifactId>dspace-parent</artifactId>
+    <packaging>pom</packaging>
+-   <version>5.5-SNAPSHOT</version>
++   <version>5.5</version>
+    <name>DSpace Parent Project</name>
+    <description>
+    	DSpace open source software is a turnkey institutional repository application.
+@@ -718,132 +718,132 @@
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-api</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace.modules</groupId>
+             <artifactId>additions</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+          </dependency>
+ 
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-sword</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>jar</type>
+             <classifier>classes</classifier>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-sword</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>war</type>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-swordv2</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>jar</type>
+             <classifier>classes</classifier>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-swordv2</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>war</type>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-jspui</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>jar</type>
+             <classifier>classes</classifier>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-jspui</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>war</type>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-oai</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>jar</type>
+             <classifier>classes</classifier>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-oai</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>war</type>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-lni</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>jar</type>
+             <classifier>classes</classifier>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-lni-client</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-lni</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>war</type>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-xmlui</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>jar</type>
+             <classifier>classes</classifier>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-xmlui</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>war</type>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-services</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+          </dependency>
+          <dependency>
+              <groupId>org.dspace</groupId>
+              <artifactId>dspace-rdf</artifactId>
+-             <version>5.5-SNAPSHOT</version>
++             <version>5.5</version>
+              <type>war</type>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-rest</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>jar</type>
+              <classifier>classes</classifier>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-rest</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>war</type>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-solr</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>jar</type>
+             <classifier>classes</classifier>
+          </dependency>
+          <dependency>
+             <groupId>org.dspace</groupId>
+             <artifactId>dspace-solr</artifactId>
+-            <version>5.5-SNAPSHOT</version>
++            <version>5.5</version>
+             <type>war</type>
+             <classifier>skinny</classifier>
+          </dependency>
+@@ -1584,7 +1584,7 @@
+       <connection>scm:git:git@github.com:DSpace/DSpace.git</connection>
+       <developerConnection>scm:git:git@github.com:DSpace/DSpace.git</developerConnection>
+       <url>git@github.com:DSpace/DSpace.git</url>
+-      <tag>dspace-5.1-SNAPSHOT</tag>
++      <tag>dspace-5.5</tag>
+    </scm>
+ 
+     <!--
+-- 
+2.34.1
+

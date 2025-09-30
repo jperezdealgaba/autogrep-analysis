@@ -1,0 +1,153 @@
+From e65c14e20e71ed5be2f851516d6316ce158f39fe Mon Sep 17 00:00:00 2001
+From: Luca Boccassi <luca.boccassi@microsoft.com>
+Date: Tue, 2 Jul 2019 12:23:41 +0100
+Subject: [PATCH 1/3] Problem: application metadata not parsed correctly when
+ using CURVE
+
+Solution: create buffers large enough to contain arbitrary metadata,
+and add unit tests to cover the use case.
+---
+ src/curve_server.cpp | 34 ++++++++++++++++++++++++----------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
+
+diff --git a/src/curve_server.cpp b/src/curve_server.cpp
+index a3244418..5653f039 100644
+--- a/src/curve_server.cpp
++++ b/src/curve_server.cpp
+@@ -378,8 +378,12 @@ int zmq::curve_server_t::process_initiate (msg_t *msg_)
+     const size_t clen = (msg_->size () - 113) + crypto_box_BOXZEROBYTES;
+ 
+     uint8_t initiate_nonce [crypto_box_NONCEBYTES];
+-    uint8_t initiate_plaintext [crypto_box_ZEROBYTES + 128 + 256];
+-    uint8_t initiate_box [crypto_box_BOXZEROBYTES + 144 + 256];
++    uint8_t *initiate_plaintext =
++      static_cast<uint8_t *> (malloc (crypto_box_ZEROBYTES + clen));
++    alloc_assert (initiate_plaintext);
++    uint8_t *initiate_box =
++      static_cast<uint8_t *> (malloc (crypto_box_BOXZEROBYTES + clen));
++    alloc_assert (initiate_box);
+ 
+     //  Open Box [C + vouch + metadata](C'->S')
+     memset (initiate_box, 0, crypto_box_BOXZEROBYTES);
+@@ -389,15 +393,16 @@ int zmq::curve_server_t::process_initiate (msg_t *msg_)
+     memcpy (initiate_nonce, "CurveZMQINITIATE", 16);
+     memcpy (initiate_nonce + 16, initiate + 105, 8);
+ 
++    const uint8_t *client_key = initiate_plaintext + crypto_box_ZEROBYTES;
++
+     rc = crypto_box_open (initiate_plaintext, initiate_box,
+                           clen, initiate_nonce, cn_client, cn_secret);
+     if (rc != 0) {
+         errno = EPROTO;
+-        return -1;
++        rc = -1;
++        goto exit;
+     }
+ 
+-    const uint8_t *client_key = initiate_plaintext + crypto_box_ZEROBYTES;
+-
+     uint8_t vouch_nonce [crypto_box_NONCEBYTES];
+     uint8_t vouch_plaintext [crypto_box_ZEROBYTES + 64];
+     uint8_t vouch_box [crypto_box_BOXZEROBYTES + 80];
+@@ -416,13 +421,15 @@ int zmq::curve_server_t::process_initiate (msg_t *msg_)
+                           vouch_nonce, client_key, cn_secret);
+     if (rc != 0) {
+         errno = EPROTO;
+-        return -1;
++        rc = -1;
++        goto exit;
+     }
+ 
+     //  What we decrypted must be the client's short-term public key
+     if (memcmp (vouch_plaintext + crypto_box_ZEROBYTES, cn_client, 32)) {
+         errno = EPROTO;
+-        return -1;
++        rc = -1;
++        goto exit;
+     }
+ 
+     //  Precompute connection secret from client key
+@@ -435,14 +442,21 @@ int zmq::curve_server_t::process_initiate (msg_t *msg_)
+         send_zap_request (client_key);
+         rc = receive_and_process_zap_reply ();
+         if (rc != 0) {
+-            if (errno != EAGAIN)
+-                return -1;
++            if (errno != EAGAIN) {
++                rc = -1;
++                goto exit;
++            }
+             expecting_zap_reply = true;
+         }
+     }
+ 
+-    return parse_metadata (initiate_plaintext + crypto_box_ZEROBYTES + 128,
++    rc = parse_metadata (initiate_plaintext + crypto_box_ZEROBYTES + 128,
+                            clen - crypto_box_ZEROBYTES - 128);
++
++exit:
++    free (initiate_plaintext);
++    free (initiate_box);
++    return rc;
+ }
+ 
+ int zmq::curve_server_t::produce_ready (msg_t *msg_)
+
+From 62e02cdea3a33f1bb1d05cd9b2b85b6be9cb9ba2 Mon Sep 17 00:00:00 2001
+From: Luca Boccassi <luca.boccassi@microsoft.com>
+Date: Tue, 2 Jul 2019 12:53:56 +0100
+Subject: [PATCH 2/3] Problem: latest fixes missing from NEWS
+
+Solution: add them
+---
+ NEWS | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/NEWS b/NEWS
+index 834afa97..cafca0e4 100644
+--- a/NEWS
++++ b/NEWS
+@@ -1,6 +1,19 @@
+ 0MQ version 4.0.9 stable, released on 2016/xx/xx
+ ================================================
+ 
++* CVE-2019-13132: a remote, unauthenticated client connecting to a
++  libzmq application, running with a socket listening with CURVE
++  encryption/authentication enabled, may cause a stack overflow and
++  overwrite the stack with arbitrary data, due to a buffer overflow in
++  the library. Users running public servers with the above configuration
++  are highly encouraged to upgrade as soon as possible, as there are no
++  known mitigations. All versions from 4.0.0 and upwards are affected.
++
++* Fix documentation to remove mention of features that are not available in
++  4.0.x.
++
++* Fix parsing application metadata when using CURVE.
++
+ 
+ 0MQ version 4.0.8 stable, released on 2016/06/17
+ ================================================
+
+From 0c229b488d3fa07b8c417bfc615614b66dae2134 Mon Sep 17 00:00:00 2001
+From: Luca Boccassi <luca.boccassi@microsoft.com>
+Date: Mon, 8 Jul 2019 16:54:55 +0100
+Subject: [PATCH 3/3] Problem: cannot modify ulimit anymore on Travis
+
+Solution: remove it from the script
+---
+ .travis.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index 619cea03..ded3fd45 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -29,7 +29,7 @@ before_script:
+ # ZMQ stress tests need more open socket (files) than the usual default
+ # On OSX, it seems the way to set the max files limit is constantly changing, so
+ # try to use all known knobs to ensure compatibility across various versions
+-- if [ $TRAVIS_OS_NAME == "osx" ] ; then sudo sysctl -w kern.maxfiles=64000 ; sudo sysctl -w kern.maxfilesperproc=64000 ; sudo launchctl limit maxfiles 64000 64000 ; fi ; ulimit -n 64000
++- if [ $TRAVIS_OS_NAME == "osx" ] ; then sudo sysctl -w kern.maxfiles=64000 ; sudo sysctl -w kern.maxfilesperproc=64000 ; sudo launchctl limit maxfiles 64000 64000 ; fi
+ 
+ #   Build and check this project
+ script:
